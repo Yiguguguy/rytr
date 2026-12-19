@@ -10,33 +10,13 @@ import Home from "./pages/Home";
 const ChapterPage = lazy(() => import("./pages/Chapter"));
 const BankPage = lazy(() => import("./pages/Bank"));
 const FlashcardsPage = lazy(() => import("./pages/Flashcards"));
+const ExamQuestionsPage = lazy(() => import("./pages/ExamQuestions"));
 
 function Router() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-paper" />}>
-      <Switch>
-        <Route path={"/"} component={Home} />
-        <Route path={"/chapter/:id"} component={ChapterPage} />
-        <Route path={"/bank"} component={BankPage} />
-        <Route path={"/flashcards"} component={FlashcardsPage} />
-        <Route path={"/404"} component={NotFound} />
-        <Route component={NotFound} />
-      </Switch>
-    </Suspense>
-  );
+  return <Suspense fallback={<div className="min-h-screen bg-paper" />}><Switch><Route path="/" component={Home} /><Route path="/chapter/:id" component={ChapterPage} /><Route path="/bank" component={BankPage} /><Route path="/flashcards" component={FlashcardsPage} /><Route path="/exam" component={ExamQuestionsPage} /><Route path="/404" component={NotFound} /><Route component={NotFound} /></Switch></Suspense>;
 }
 
 function App() {
-  return (
-    <ErrorBoundary>
-      <ThemeProvider defaultTheme="light">
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
-  );
+  return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><Toaster /><Router /></TooltipProvider></ThemeProvider></ErrorBoundary>;
 }
-
 export default App;

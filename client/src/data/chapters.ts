@@ -57,22 +57,6 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
-    num: 4,
-    en: "Telecommunications, Networks, and the Web",
-    ar: "الاتصالات والشبكات والويب",
-    shortAr: "الاتصالات والشبكات والويب",
-    color: "#d0523b",
-    focus: [
-      "Guided مقابل Wireless",
-      "Bandwidth بالـ bits per second",
-      "Star و Bus و Mesh",
-      "PAN / LAN / MAN / WAN",
-      "TCP/IP و IPv6 (128 bit)",
-      "HTML و CSS و XML",
-      "Intranet و Extranet و IoT",
-    ],
-  },
-  {
     num: 5,
     en: "Electronic Commerce and Enterprise Systems",
     ar: "التجارة الإلكترونية وأنظمة المؤسسات",

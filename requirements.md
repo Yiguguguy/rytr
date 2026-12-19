@@ -1,18 +1,19 @@
 # Requirements — Information Systems Study Hub
 
-Source: user request (Arabic) to turn all Information Systems study material into a study website; standing rule: any extra questions or explanations must come from the NotebookLM notebook "Computer Networks and Web Technologies".
+Source: the user's request to turn the Information Systems study material into a study website, with extra questions or explanations grounded in the NotebookLM notebook "Computer Networks and Web Technologies".
 
 ## Content rules
-1. Every question is shown in English, exactly in exam style (English wording).
-2. Every answer and explanation is in Arabic.
-3. Content is drawn from the user's uploaded study material (chapters 1–6: IS introduction & organizational change; hardware & software; databases & big data; telecommunications, networks & the web; e-commerce & enterprise systems; business intelligence & analytics) plus the NotebookLM notebook.
-4. Extra questions/explanations come from the NotebookLM notebook "Computer Networks and Web Technologies" (Q ch3.pdf, Q ch4.pdf, _PPT_ch05/06, Chapter 5/6 test banks).
+1. The active syllabus contains Chapters 1, 2, 3, 5, and 6 only. Chapter 4 (Telecommunications, Networks, and the Web) is deleted from navigation, filters, pages, and study content.
+2. Every question presented in the site is a multiple-choice question (MCQ). The question stem and all options are in English.
+3. The correct answer and explanation are in Arabic.
+4. Study questions and explanations must come from the user's study material and the NotebookLM notebook "Computer Networks and Web Technologies".
+5. The dedicated "أهم أسئلة الفصول الواردة في الامتحان" page uses only questions verifiable in the exam files available in NotebookLM. Show source labels where available; do not invent questions or imply a chapter appeared in the exam papers when no such MCQ was found.
 
-## Features (confirmed blueprint)
-1. **Home page**: lists Chapters 1–6 with quick links to each chapter's Q&A, quiz, and flashcards; plus links to the full question bank and all flashcards.
-2. **Q&A bank by chapter**: English question, Arabic answer and explanation, expandable.
-3. **MCQ quiz per chapter**: student selects an option, the correct answer is revealed immediately with a short Arabic explanation; score/progress tracked in-session; restart option.
-4. **Flashcards**: flip card shows the English question first, then the Arabic answer and explanation.
-5. **Filtering/navigation**: by chapter (1–6 / all) and by content type (short Q&A vs. matching/definition questions; bank vs. quiz vs. flashcards), plus text search in the bank.
-6. **Responsive**: works on mobile, tablet, desktop.
-7. **Bilingual direction**: English content LTR, Arabic content RTL, in every view.
+## Features
+1. **Home page**: lists only Chapters 1, 2, 3, 5, and 6 with quick links to their MCQ bank, quiz, and flashcards; links to the full MCQ bank, all flashcards, and the important exam questions page.
+2. **MCQ bank by chapter**: English question and options; answer and explanation revealed in Arabic.
+3. **MCQ quiz per chapter**: the student selects an option, receives immediate feedback, correct answer, and Arabic explanation; score/progress is tracked in-session and the quiz can be restarted.
+4. **Flashcards**: show the English MCQ and options first, then reveal the correct answer and explanation in Arabic.
+5. **Important exam questions**: a separate, searchable/filterable section built from exam-file MCQs, with source labels when available.
+6. **Filtering/navigation**: filter by active chapter (1, 2, 3, 5, 6) and search the MCQ bank; the deleted chapter must not be selectable or routable as study content.
+7. **Responsive bilingual layout**: English content LTR and Arabic content RTL on mobile, tablet, and desktop.

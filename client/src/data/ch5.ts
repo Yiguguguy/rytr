@@ -160,7 +160,7 @@ export const ch5MCQ = mcqList(5, [
     "In business terminology, what does the acronym SME stand for?",
     ["Systems Management Engineer", "Small and Medium-sized Enterprises", "Strategic Marketing Executive", "Software Maintenance Environment"],
     1,
-    "SME = Small and Medium-sized Enterprises.",
+    "اختصار SME يعني المؤسسات الصغيرة والمتوسطة (Small and Medium-sized Enterprises).",
   ],
   [
     "Which enterprise software system manages data across product inception, design, engineering, and manufacture?",

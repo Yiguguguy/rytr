@@ -1,37 +1,40 @@
 import { describe, expect, it } from "vitest";
 import { CHAPTERS } from "./chapters";
-import { ALL_MCQ, ALL_QA, chapterStats, MCQ_BY_CHAPTER, QA_BY_CHAPTER } from "./content";
+import { ALL_MCQ, chapterStats, EXAM_CHAPTERS, MCQ_BY_CHAPTER } from "./content";
 import { matchQuiz, type MatchRow } from "./types";
 
 describe("study content", () => {
-  it("has six chapters and every chapter has Q&A and quiz items", () => {
-    expect(CHAPTERS).toHaveLength(6);
-    for (const c of CHAPTERS) {
-      const stats = chapterStats(c.num);
-      expect(stats.qa).toBeGreaterThanOrEqual(15);
-      expect(stats.quiz).toBeGreaterThanOrEqual(15);
-      expect(stats.short + stats.matching).toBe(stats.qa);
+  it("includes only the requested active chapters and gives each an MCQ bank", () => {
+    expect(CHAPTERS.map(chapter => chapter.num)).toEqual([1, 2, 3, 5, 6]);
+    expect(Object.keys(MCQ_BY_CHAPTER).map(Number).sort((a, b) => a - b)).toEqual([1, 2, 3, 5, 6]);
+    for (const chapter of CHAPTERS) {
+      expect(chapterStats(chapter.num).questions).toBeGreaterThanOrEqual(15);
+      expect(MCQ_BY_CHAPTER[chapter.num].every(item => item.chapter === chapter.num)).toBe(true);
     }
+    expect(MCQ_BY_CHAPTER[4]).toBeUndefined();
   });
 
   it("gives every MCQ a valid, unique-option answer", () => {
     for (const q of ALL_MCQ) {
-      expect(q.options.length).toBeGreaterThanOrEqual(2);
+      expect(q.options.length).toBeGreaterThanOrEqual(3);
       expect(q.answer).toBeGreaterThanOrEqual(0);
       expect(q.answer).toBeLessThan(q.options.length);
       expect(new Set(q.options).size).toBe(q.options.length);
       expect(q.explanation.trim().length).toBeGreaterThan(0);
+      expect(/[\u0600-\u06FF]/.test(q.explanation)).toBe(true);
     }
   });
 
-  it("has unique ids and Arabic answers for every Q&A item", () => {
-    expect(new Set(ALL_QA.map(q => q.id)).size).toBe(ALL_QA.length);
-    for (const q of ALL_QA) {
-      expect(q.answer.trim().length).toBeGreaterThan(0);
-      expect(q.question.trim().length).toBeGreaterThan(0);
-      // Arabic answer check: at least one Arabic letter
-      expect(/[\u0600-\u06FF]/.test(q.answer + q.explanation)).toBe(true);
+  it("keeps exam questions in the requested chapters, with sources and MCQ options", () => {
+    for (const [chapter, questions] of Object.entries(EXAM_CHAPTERS)) {
+      expect(["1", "2", "3", "5", "6"]).toContain(chapter);
+      for (const item of questions) {
+        expect(item.chapter).toBe(Number(chapter));
+        expect(item.options.length).toBeGreaterThanOrEqual(3);
+        expect(item.examSources?.length).toBeGreaterThan(0);
+      }
     }
+    expect(EXAM_CHAPTERS[4]).toBeUndefined();
   });
 
   it("rotates matching options so the correct answer moves across positions", () => {
@@ -47,9 +50,4 @@ describe("study content", () => {
     expect(new Set(quiz.map(q => q.answer)).size).toBe(4);
   });
 
-  it("keeps chapter 3 and 4 matching banks complete", () => {
-    expect(QA_BY_CHAPTER[3].filter(q => q.kind === "matching")).toHaveLength(44);
-    expect(QA_BY_CHAPTER[4].filter(q => q.kind === "matching")).toHaveLength(53);
-    expect(MCQ_BY_CHAPTER[4]).toHaveLength(53);
-  });
 });

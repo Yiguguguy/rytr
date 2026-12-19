@@ -1,51 +1,63 @@
 import { CHAPTERS } from "./chapters";
-import { ch1MCQ, ch1QA } from "./ch1";
-import { ch2MCQ, ch2QA } from "./ch2";
-import { ch3MatchQA, ch3QA, ch3Quiz } from "./ch3";
-import { ch4MatchQA, ch4QA, ch4Quiz } from "./ch4";
-import { ch5MCQ, ch5QA } from "./ch5";
-import { ch6MCQ, ch6QA } from "./ch6";
-import type { MCQItem, QAItem } from "./types";
+import { ch1MCQ } from "./ch1";
+import { ch2MCQ } from "./ch2";
+import { ch3Quiz } from "./ch3";
+import { ch5MCQ } from "./ch5";
+import { ch6MCQ } from "./ch6";
+import { EXAM_BY_CHAPTER } from "./exam";
+import { SHORT_MCQ_BY_CHAPTER } from "./shortMcq";
+import type { MCQItem } from "./types";
 
-export const QA_BY_CHAPTER: Record<number, QAItem[]> = {
-  1: [...ch1QA],
-  2: [...ch2QA],
-  3: [...ch3QA, ...ch3MatchQA],
-  4: [...ch4QA, ...ch4MatchQA],
-  5: [...ch5QA],
-  6: [...ch6QA],
+const EXISTING_MCQ: Record<number, MCQItem[]> = {
+  1: ch1MCQ,
+  2: ch2MCQ,
+  3: ch3Quiz,
+  5: ch5MCQ,
+  6: ch6MCQ,
 };
 
-export const MCQ_BY_CHAPTER: Record<number, MCQItem[]> = {
-  1: [...ch1MCQ],
-  2: [...ch2MCQ],
-  3: [...ch3Quiz],
-  4: [...ch4Quiz],
-  5: [...ch5MCQ],
-  6: [...ch6MCQ],
-};
+function uniqueMcqs(items: MCQItem[]): MCQItem[] {
+  const seen = new Set<string>();
+  return items.filter(item => {
+    if (item.options.length < 3) return false;
+    const key = item.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 
-export const ALL_QA: QAItem[] = CHAPTERS.flatMap(c => QA_BY_CHAPTER[c.num]);
-export const ALL_MCQ: MCQItem[] = CHAPTERS.flatMap(c => MCQ_BY_CHAPTER[c.num]);
+export const EXAM_CHAPTERS = Object.fromEntries(
+  CHAPTERS.map(chapter => [chapter.num, EXAM_BY_CHAPTER[chapter.num] ?? []]),
+) as Record<number, MCQItem[]>;
+
+export const MCQ_BY_CHAPTER: Record<number, MCQItem[]> = Object.fromEntries(
+  CHAPTERS.map(chapter => [
+    chapter.num,
+    uniqueMcqs([
+      ...(EXISTING_MCQ[chapter.num] ?? []),
+      ...(SHORT_MCQ_BY_CHAPTER[chapter.num] ?? []),
+      ...(EXAM_CHAPTERS[chapter.num] ?? []),
+    ]),
+  ]),
+) as Record<number, MCQItem[]>;
+
+export const ALL_MCQ: MCQItem[] = CHAPTERS.flatMap(chapter => MCQ_BY_CHAPTER[chapter.num]);
 
 export interface ChapterStats {
-  qa: number;
-  short: number;
-  matching: number;
-  quiz: number;
+  questions: number;
+  exam: number;
 }
 
 export function chapterStats(num: number): ChapterStats {
-  const qa = QA_BY_CHAPTER[num] ?? [];
   return {
-    qa: qa.length,
-    short: qa.filter(q => q.kind === "short").length,
-    matching: qa.filter(q => q.kind === "matching").length,
-    quiz: (MCQ_BY_CHAPTER[num] ?? []).length,
+    questions: MCQ_BY_CHAPTER[num]?.length ?? 0,
+    exam: EXAM_CHAPTERS[num]?.length ?? 0,
   };
 }
 
 export const TOTALS = {
-  qa: ALL_QA.length,
-  quiz: ALL_MCQ.length,
+  questions: ALL_MCQ.length,
+  exam: Object.values(EXAM_CHAPTERS).reduce((total, questions) => total + questions.length, 0),
+  chapters: CHAPTERS.length,
 };

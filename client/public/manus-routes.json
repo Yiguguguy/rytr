@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Home"},{"path":"/chapter/:id","title":"Chapter"},{"path":"/bank","title":"Question Bank"},{"path":"/flashcards","title":"Flashcards"}]}
+{"routes":[{"path":"/","title":"Home"},{"path":"/chapter/:id","title":"Chapter MCQs"},{"path":"/bank","title":"MCQ Bank"},{"path":"/flashcards","title":"MCQ Flashcards"},{"path":"/exam","title":"Important Exam Questions"}]}

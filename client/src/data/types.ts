@@ -10,7 +10,7 @@ export interface QAItem {
   explanation: string;
 }
 
-/** Multiple-choice item: English question/options, Arabic explanation. */
+/** English question/options with an Arabic answer and explanation. */
 export interface MCQItem {
   id: string;
   chapter: number;
@@ -18,6 +18,8 @@ export interface MCQItem {
   options: string[];
   answer: number;
   explanation: string;
+  arAnswer?: string;
+  examSources?: string[];
 }
 
 /** [question, answer, explanation] */
@@ -40,9 +42,9 @@ export function qaList(chapter: number, kind: QuestionKind, rows: QARow[]): QAIt
   }));
 }
 
-export function mcqList(chapter: number, rows: MCQRow[]): MCQItem[] {
+export function mcqList(chapter: number, rows: MCQRow[], collection = "mcq"): MCQItem[] {
   return rows.map(([question, options, answer, explanation], i) => ({
-    id: `c${chapter}-mcq-${i + 1}`,
+    id: `c${chapter}-${collection}-${i + 1}`,
     chapter,
     question,
     options,
