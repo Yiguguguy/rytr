@@ -11,7 +11,8 @@ client/src/
   data/shortMcq.ts      MCQs converted from review questions
   data/exam.ts          exam-file MCQs with source labels
   lib/bidi.ts           language/direction helpers (English LTR, Arabic RTL)
-  components/site/      header, chapter rail, filters, MCQ card, quiz, flashcards
+  components/site/      header, chapter rail, filters, MCQ card, chapter quiz, exam runner, flashcards
+  lib/examQuiz.ts       in-session scoring for exam attempts
   pages/Home.tsx, Chapter.tsx, Bank.tsx, Flashcards.tsx, ExamQuestions.tsx
 ```
 
@@ -20,7 +21,7 @@ Routing (wouter):
 - `/chapter/:id` chapter workspace with MCQ bank, MCQ quiz, and MCQ flashcards
 - `/bank` full MCQ bank with active-chapter filters and search
 - `/flashcards` all-chapter MCQ flashcards with chapter filter
-- `/exam` important MCQs verified from the NotebookLM exam files, source-tagged where available
+- `/exam` important MCQs verified from the NotebookLM exam files, source-tagged where available; filtered items can be taken as a paginated practice attempt with post-submit scoring and Arabic answer explanations
 
 ## Design
 

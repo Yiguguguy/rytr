@@ -14,6 +14,6 @@ Source: the user's request to turn the Information Systems study material into a
 2. **MCQ bank by chapter**: English question and options; answer and explanation revealed in Arabic.
 3. **MCQ quiz per chapter**: the student selects an option, receives immediate feedback, correct answer, and Arabic explanation; score/progress is tracked in-session and the quiz can be restarted.
 4. **Flashcards**: show the English MCQ and options first, then reveal the correct answer and explanation in Arabic.
-5. **Important exam questions**: a separate, searchable/filterable section built from exam-file MCQs, with source labels when available.
+5. **Important exam questions**: a separate, searchable/filterable section built from exam-file MCQs, with source labels when available; students can start a practice attempt from the currently visible questions, select answers, navigate questions, submit for grading, and review the score, correct choices, and Arabic explanations.
 6. **Filtering/navigation**: filter by active chapter (1, 2, 3, 5, 6) and search the MCQ bank; the deleted chapter must not be selectable or routable as study content.
 7. **Responsive bilingual layout**: English content LTR and Arabic content RTL on mobile, tablet, and desktop.
