@@ -116,7 +116,51 @@ const ROWS: Record<number, [MCQRow, string[]][]> = {
   ],
 };
 
+/** Verified MCQs from the three latest NotebookLM image sources (Final Exam — Form 2). */
+const PHOTO_ROWS: Record<number, [MCQRow, string[]][]> = {
+  1: [
+    [["_____ Feedback in an information system primarily helps an organization to:", ["Increase data storage capacity", "Reduce the need for human involvement", "Monitor and control system processes", "Convert information into knowledge"], 2, "الإجابة الصحيحة: مراقبة عمليات النظام والتحكم فيها. التغذية الراجعة بتساعد المؤسسة تتابع أداء النظام وتضبط عملياته."], ["Final Exam Form 2 — Page 2, Q17 (WhatsApp Image 2026-12-20 at 1.47.15 AM.jpeg)"]],
+    [["Diffusion of Innovation Theory primarily explains:", ["How systems improve efficiency", "Why organizations resist change", "How new systems spread among users", "How technology is developed"], 2, "الإجابة الصحيحة: كيفية انتشار الأنظمة الجديدة بين المستخدمين. نظرية انتشار الابتكار بتشرح تبنّي التقنيات والأفكار الجديدة بمرور الوقت."], ["Final Exam Form 2 — Page 2, Q19 (WhatsApp Image 2026-12-20 at 1.47.15 AM.jpeg)"]],
+    [["Which skill is essential for IS professionals besides technical skills?", ["Physical strength", "Systems developed outside the IS department", "Communication skills", "Sales skills"], 2, "الإجابة الصحيحة: مهارات التواصل. متخصصو نظم المعلومات بيحتاجوا يتواصلوا بوضوح مع الإدارة والمستخدمين بجانب مهاراتهم التقنية."], ["Final Exam Form 2 — Page 2, Q24 (WhatsApp Image 2026-12-20 at 1.47.15 AM.jpeg)"]],
+    [["Shadow IT refers to:", ["Illegal software", "Systems developed outside the IS department", "Backup systems", "Security systems"], 1, "الإجابة الصحيحة: أنظمة تُطوَّر خارج قسم نظم المعلومات. يُستخدم المصطلح للحلول التي تنشئها أقسام العمل دون إدارة قسم IS الرسمي."], ["Final Exam Form 2 — Page 2, Q25 (WhatsApp Image 2026-12-20 at 1.47.15 AM.jpeg)"]],
+    [["A company installs an advanced ERP system, but employees resist using it. This problem BEST reflects a failure in:", ["Technical infrastructure", "Data quality", "Soft side of implementing change", "System security"], 2, "الإجابة الصحيحة: الجانب البشري لتطبيق التغيير. مقاومة الموظفين لاستخدام النظام تشير إلى تحدٍ في إدارة التغيير وسلوك المستخدمين، مش في البنية التقنية نفسها."], ["Final Exam Form 2 — Page 2, Q28 (WhatsApp Image 2026-12-20 at 1.47.15 AM.jpeg)"]],
+    [["To keep information beyond reach of unauthorized users is to keep the information _____.", ["Secure", "Economical", "Simple", "Verifiable"], 0, "الإجابة الصحيحة: آمنة (Secure). حماية المعلومات من وصول غير المصرّح لهم هي خاصية الأمان."], ["Final Exam Form 2 — Page 4, Q55 (WhatsApp Image 2026-12-20 at 1.47.14 AM.jpeg)"]],
+  ],
+  2: [
+    [["The use of 3D printers to build human parts and organs from actual human cells.", ["Printing", "bioprinting", "Point-of-sale (POS)", "Chip Cards"], 1, "الإجابة الصحيحة: الطباعة الحيوية (Bioprinting). بتستخدم طابعات ثلاثية الأبعاد وخلايا حية لإنتاج أنسجة أو أجزاء حيوية."], ["Final Exam Form 2 — Page 3, Q44 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"]],
+    [["The part of the computer that speeds processing by executing specific types of instructions while the CPU works on another processing activity.", ["Multiprocessing", "co-processor", "multicore processor", "Parallel computing"], 1, "الإجابة الصحيحة: المعالج المساعد (Co-processor). ينفّذ أنواعًا محددة من التعليمات بالتوازي مع عمل المعالج المركزي، فيسرّع المعالجة."], ["Final Exam Form 2 — Page 3, Q46 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"]],
+    [["A computer employed by many users to perform a specific task, such as running network or Internet applications.", ["mobile computer", "supercomputer", "nettop computer", "server"], 3, "الإجابة الصحيحة: الخادم (Server). يقدّم الخادم خدمات أو موارد مشتركة لعدد من المستخدمين والأجهزة."], ["Final Exam Form 2 — Page 3, Q48 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"]],
+  ],
+  3: [
+    [["Which of the following statements is true of a database?", ["It is accessed primarily for use by an organization's database administrator and data administrator.", "It provides an essential foundation for an organization's knowledge management and artificial intelligence systems.", "It is a collection of unstructured data.", "It helps companies analyze information to open new market opportunities."], 1, "الإجابة الصحيحة: قاعدة البيانات أساس مهم لنظم إدارة المعرفة والذكاء الاصطناعي. فهي تنظّم البيانات وتتيح استخدامها بواسطة تطبيقات وأنظمة متعددة."], ["Final Exam Form 2 — Page 3, Q36 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"]],
+    [["A field or set of fields that uniquely identifies a record in a database is called a(n) _____.", ["attribute", "data item", "record", "primary key"], 3, "الإجابة الصحيحة: المفتاح الرئيسي (Primary key). قيمته أو مجموعة قيمه بتميّز كل سجل عن غيره داخل الجدول."], ["Final Exam Form 2 — Page 3, Q37 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"]],
+    [["Each attribute in a relational database model can be constrained to a range of allowable values called a _____.", ["bandwidth", "scope", "slot", "domain"], 3, "الإجابة الصحيحة: المجال (Domain). بيحدد القيم المسموح بها للصفة في قاعدة البيانات العلائقية."], ["Final Exam Form 2 — Page 3, Q38 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"]],
+    [["The action of including only some columns for output while retrieving data is known as _____.", ["selecting", "joining", "projecting", "linking"], 2, "الإجابة الصحيحة: الإسقاط (Projecting). العملية بتختار أعمدة محددة من الجدول لتظهر في الناتج."], ["Final Exam Form 2 — Page 3, Q39 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"]],
+    [["_____ is a special-purpose programming language for accessing and manipulating data stored in a relational database.", ["Query by Example (QBE)", "Access", "Structured Query Language (SQL)", "Java"], 2, "الإجابة الصحيحة: لغة الاستعلامات المهيكلة (SQL). تُستخدم للوصول إلى بيانات قواعد البيانات العلائقية ومعالجتها."], ["Final Exam Form 2 — Page 3, Q41 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"]],
+    [["_____ use basic graphical symbols to show an organization of and relationships between data.", ["Entity-relationship (ER) diagrams", "hierarchy model", "structure model", "unstructure model"], 0, "الإجابة الصحيحة: مخططات الكيانات والعلاقات (ER diagrams). بتعرض عناصر البيانات والروابط بينها باستخدام رموز رسومية."], ["Final Exam Form 2 — Page 4, Q56 (WhatsApp Image 2026-12-20 at 1.47.14 AM.jpeg)"]],
+  ],
+};
+
 const EXAM_ROWS_BY_CHAPTER: Record<number, [MCQRow, string[]][]> = { 1: [], 2: [], 3: [], 5: [], 6: [] };
+
+const PHOTO_SOURCE_ALIASES: Record<number, Record<string, string[]>> = {
+  1: {
+    "When considering the role of business managers in working with IS, it is useful to divide information systems into these three types:": ["Final Exam Form 2 — Page 2, Q22 (WhatsApp Image 2026-12-20 at 1.47.15 AM.jpeg)"],
+  },
+  2: {
+    "Which of the following is a smart way to reduce the impact of software bugs?": ["Final Exam Form 2 — Page 2, Q23 (WhatsApp Image 2026-12-20 at 1.47.15 AM.jpeg)"],
+    "A ________ is a low-cost, centrally managed computer with no internal drives.": ["Final Exam Form 2 — Page 3, Q47 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"],
+    "An operating system with ________ capabilities allows a user to run more than one program concurrently.": ["Final Exam Form 2 — Page 3, Q49 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"],
+    "One of the advantages of off-the-shelf software is that ________.": ["Final Exam Form 2 — Page 3, Q53 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"],
+    "Programmers can use ________ to create application software without understanding the inner workings of the operating system.": ["Final Exam Form 2 — Page 4, Q54 (WhatsApp Image 2026-12-20 at 1.47.14 AM.jpeg)"],
+    "If a business wants access to servers and storage but does not want to buy them, it can use:": ["Final Exam Form 2 — Page 2, Q29 (WhatsApp Image 2026-12-20 at 1.47.15 AM.jpeg)"],
+  },
+  3: {
+    "In the ________ process, all data from various sources is converted into a single format.": ["Final Exam Form 2 — Page 3, Q40 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"],
+    "With ________, the database is stored on a service provider’s server and accessed by the client over a network.": ["Final Exam Form 2 — Page 3, Q42 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"],
+    "________ is the term used to describe enormous and complex data collections that traditional software cannot handle.": ["Final Exam Form 2 — Page 3, Q45 (WhatsApp Image 2026-12-20 at 1.47.12 AM.jpeg)"],
+  },
+};
 
 for (const [chapterText, rows] of Object.entries(ROWS)) {
   const declaredChapter = Number(chapterText);
@@ -128,10 +172,19 @@ for (const [chapterText, rows] of Object.entries(ROWS)) {
   }
 }
 
+for (const [chapterText, rows] of Object.entries(PHOTO_ROWS)) {
+  const chapter = Number(chapterText);
+  if (!(chapter in EXAM_ROWS_BY_CHAPTER)) continue;
+  for (const row of rows) EXAM_ROWS_BY_CHAPTER[chapter].push(row);
+}
+
 export const EXAM_BY_CHAPTER: Record<number, ReturnType<typeof mcqList>> = Object.fromEntries(
   Object.entries(EXAM_ROWS_BY_CHAPTER).map(([chapterText, rows]) => {
     const chapter = Number(chapterText);
     const questions = mcqList(chapter, rows.map(([row]) => row), "exam");
-    return [chapter, questions.map((item, index) => ({ ...item, examSources: rows[index][1] }))];
+    return [chapter, questions.map((item, index) => ({
+      ...item,
+      examSources: [...rows[index][1], ...(PHOTO_SOURCE_ALIASES[chapter]?.[item.question] ?? [])],
+    }))];
   }),
 ) as Record<number, ReturnType<typeof mcqList>>;

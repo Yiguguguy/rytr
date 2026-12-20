@@ -37,6 +37,18 @@ describe("study content", () => {
     expect(EXAM_CHAPTERS[4]).toBeUndefined();
   });
 
+  it("includes the verified Form 2 image MCQs and merges citations into matching existing questions", () => {
+    const photoQuestions = Object.values(EXAM_CHAPTERS).flat().filter(item =>
+      item.examSources?.some(source => source.includes("Final Exam Form 2")),
+    );
+    expect(photoQuestions).toHaveLength(25);
+    expect(new Set(photoQuestions.map(item => item.chapter))).toEqual(new Set([1, 2, 3]));
+    expect(photoQuestions.every(item => item.options.length > 2)).toBe(true);
+    expect(photoQuestions.every(item => item.examSources?.some(source => source.includes("WhatsApp Image 2026-12-20")))).toBe(true);
+    expect(photoQuestions.some(item => item.question.startsWith("_____ Feedback in an information system"))).toBe(true);
+    expect(photoQuestions.some(item => item.examSources?.some(source => source.includes("Page 4, Q55")))).toBe(true);
+  });
+
   it("rotates matching options so the correct answer moves across positions", () => {
     const rows: MatchRow[] = Array.from({ length: 4 }, (_, i) => [
       `Definition ${i}`,
