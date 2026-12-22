@@ -1,5 +1,6 @@
 import { CHAPTERS, getChapter } from "@/data/chapters";
 import type { MCQItem } from "@/data/types";
+import { getCorrectOptionLabel, optionLetter } from "@/lib/mcqAnswer";
 import { shuffled } from "@/lib/shuffle";
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight, Layers, Search, Shuffle } from "lucide-react";
@@ -47,8 +48,6 @@ function filterChip(active: boolean) {
   return cn("ar-inline rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all", active ? "border-ink bg-ink text-paper shadow-sm" : "border-rule bg-card text-ink-soft hover:border-ink/40 hover:text-ink");
 }
 
-const LETTERS = ["A", "B", "C", "D"];
-
 export function MCQCard({ item, index }: { item: MCQItem; index: number }) {
   const [open, setOpen] = useState(false);
   const chapter = getChapter(item.chapter);
@@ -65,7 +64,7 @@ export function MCQCard({ item, index }: { item: MCQItem; index: number }) {
           <ol className="mt-3 grid gap-2" aria-label="Answer options">
             {item.options.map((option, optionIndex) => (
               <li key={`${item.id}-${optionIndex}`} className="en flex gap-2 rounded-md border border-rule bg-card/60 px-3 py-2 text-sm leading-relaxed" lang="en">
-                <span className="font-mono font-semibold text-ink-soft">{LETTERS[optionIndex] ?? optionIndex + 1}.</span><span>{option}</span>
+                <span className="font-mono font-semibold text-ink-soft">{optionLetter(optionIndex)}.</span><span>{option}</span>
               </li>
             ))}
           </ol>
@@ -74,8 +73,9 @@ export function MCQCard({ item, index }: { item: MCQItem; index: number }) {
           </button>
           {open && (
             <div className="reveal ar mt-3 rounded-md border border-rule bg-paper/70 p-4 text-[15px]" style={{ borderRight: `4px solid ${chapter?.color ?? "var(--saffron)"}` }}>
-              {item.arAnswer ? <p><span className="font-bold text-teal">الإجابة: </span>{item.arAnswer}</p> : <p><span className="font-bold text-teal">الإجابة والشرح: </span>{item.explanation}</p>}
-              {item.arAnswer && <p className="mt-2 text-ink-soft"><span className="font-bold text-ink">الشرح: </span>{item.explanation}</p>}
+              <p><span className="font-bold text-teal">الإجابة الصحيحة: </span><span className="en font-semibold text-ink" lang="en">{getCorrectOptionLabel(item)}</span></p>
+              {item.arAnswer && <p className="mt-2 text-ink-soft"><span className="font-bold text-ink">بالعربي: </span>{item.arAnswer}</p>}
+              <p className="mt-2 text-ink-soft"><span className="font-bold text-ink">الشرح: </span>{item.explanation}</p>
             </div>
           )}
         </div>
@@ -110,14 +110,15 @@ export function MCQFlashcardDeck({ items }: { items: MCQItem[] }) {
           <div className="flex min-h-[300px] flex-col">
             <div className="flex items-center justify-between"><ChapterChip num={item.chapter} /><span className="font-mono text-[11px] text-ink-soft">Question</span></div>
             <p className="en mt-6 text-lg font-semibold leading-relaxed sm:text-xl" lang="en">{item.question}</p>
-            <ol className="mt-4 grid gap-2">{item.options.map((option, index) => <li key={index} className="en flex gap-2 rounded border border-rule px-3 py-2 text-sm" lang="en"><span className="font-mono text-ink-soft">{LETTERS[index] ?? index + 1}.</span>{option}</li>)}</ol>
-            <p className="ar-inline mt-auto flex items-center gap-1.5 pt-6 text-xs text-ink-soft"><Layers className="h-3.5 w-3.5" /> اضغط عشان تشوف الإجابة بالعربي</p>
+            <ol className="mt-4 grid gap-2">{item.options.map((option, index) => <li key={index} className="en flex gap-2 rounded border border-rule px-3 py-2 text-sm" lang="en"><span className="font-mono text-ink-soft">{optionLetter(index)}.</span>{option}</li>)}</ol>
+            <p className="ar-inline mt-auto flex items-center gap-1.5 pt-6 text-xs text-ink-soft"><Layers className="h-3.5 w-3.5" /> اضغط عشان تشوف الإجابة الصحيحة والشرح</p>
           </div>
         ) : (
           <div className="ar flex min-h-[300px] flex-col justify-center text-[16px]">
             <ChapterChip num={item.chapter} />
-            <p className="mt-6">{item.arAnswer ? <><span className="font-bold text-teal">الإجابة: </span>{item.arAnswer}</> : <><span className="font-bold text-teal">الإجابة والشرح: </span>{item.explanation}</>}</p>
-            {item.arAnswer && <p className="mt-3 text-ink-soft"><span className="font-bold text-ink">الشرح: </span>{item.explanation}</p>}
+            <p className="mt-6"><span className="font-bold text-teal">الإجابة الصحيحة: </span><span className="en font-semibold text-ink" lang="en">{getCorrectOptionLabel(item)}</span></p>
+            {item.arAnswer && <p className="mt-3 text-ink-soft"><span className="font-bold text-ink">بالعربي: </span>{item.arAnswer}</p>}
+            <p className="mt-3 text-ink-soft"><span className="font-bold text-ink">الشرح: </span>{item.explanation}</p>
             {item.examSources?.length ? <p className="mt-4 font-mono text-xs text-ink-soft">Source: {item.examSources.join(" · ")}</p> : null}
           </div>
         )}

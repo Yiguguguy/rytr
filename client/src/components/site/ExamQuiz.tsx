@@ -1,9 +1,8 @@
 import type { MCQItem } from "@/data/types";
 import { getExamScore } from "@/lib/examQuiz";
+import { getCorrectOptionLabel, optionLetter } from "@/lib/mcqAnswer";
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
-
-const LETTERS = ["A", "B", "C", "D"];
 
 type SelectionMap = Record<string, number>;
 
@@ -35,7 +34,7 @@ export function ExamQuiz({ items, onExit }: { items: MCQItem[]; onExit: () => vo
         <div className="h-2 overflow-hidden rounded-full bg-rule" role="progressbar" aria-valuenow={position + 1} aria-valuemin={1} aria-valuemax={items.length} aria-label="التقدم في الأسئلة">
           <div className="h-full rounded-full bg-saffron transition-all" style={{ width: `${progress}%` }} />
         </div>
-        <p className="ar text-xs leading-6 text-ink-soft">اختار إجابة لكل سؤال، وبعد ما تخلص اضغط «إنهاء وتصحيح» عشان تشوف النتيجة والإجابات مع الشرح بالعربي.</p>
+        <p className="ar text-xs leading-6 text-ink-soft">اختار إجابة لكل سؤال، وبعد ما تخلص اضغط «إنهاء وتصحيح» عشان تشوف النتيجة ونص الإجابة الصحيحة مع الشرح بالعربي.</p>
       </div>
 
       {submitted && (
@@ -79,7 +78,7 @@ export function ExamQuiz({ items, onExit }: { items: MCQItem[]; onExit: () => vo
                 lang="en"
               >
                 <span className="flex min-w-6 items-center gap-1 font-mono font-semibold text-ink-soft">
-                  {submitted && isCorrect ? <CheckCircle2 className="h-4 w-4 text-teal" /> : submitted && isSelected ? <XCircle className="h-4 w-4 text-red-600" /> : <span>{LETTERS[optionIndex] ?? optionIndex + 1}.</span>}
+                  {submitted && isCorrect ? <CheckCircle2 className="h-4 w-4 text-teal" /> : submitted && isSelected ? <XCircle className="h-4 w-4 text-red-600" /> : <span>{optionLetter(optionIndex)}.</span>}
                 </span>
                 <span>{option}</span>
               </button>
@@ -89,7 +88,7 @@ export function ExamQuiz({ items, onExit }: { items: MCQItem[]; onExit: () => vo
 
         {submitted && (
           <div className="reveal ar mt-4 rounded-md border border-rule bg-paper/70 p-4 text-[15px] leading-7" role="status">
-            <p><span className="font-bold text-teal">الإجابة الصحيحة: </span>الاختيار ({LETTERS[current.answer] ?? current.answer + 1}).</p>
+            <p><span className="font-bold text-teal">الإجابة الصحيحة: </span><span className="en font-semibold text-ink" lang="en">{getCorrectOptionLabel(current)}</span></p>
             {!((current.explanation ?? "").trim()) ? null : <p className="mt-2"><span className="font-bold text-ink">الشرح: </span>{current.explanation}</p>}
           </div>
         )}

@@ -30,7 +30,7 @@ export default function ExamQuestionsPage() {
           <header className="margin-rule pl-5 sm:pl-7">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">NotebookLM · Exam archive</p>
             <h1 className="ar-inline mt-2 text-3xl font-bold leading-relaxed text-ink sm:text-4xl">أهم أسئلة الفصول الواردة في الامتحان</h1>
-            <p className="ar mt-2 max-w-3xl text-[15px] leading-8 text-ink-soft">أسئلة اختيار من متعدد مأخوذة من ملفات الامتحانات الموجودة في NotebookLM، مع مصدر السؤال وإجابته وشرحه بالعربي. استبعدت الفصل الرابع، وما ضفتش أسئلة امتحان لفصل مش ظاهر في الأوراق.</p>
+            <p className="ar mt-2 max-w-3xl text-[15px] leading-8 text-ink-soft">أسئلة اختيار من متعدد مأخوذة من ملفات الامتحانات الموجودة في NotebookLM، مع مصدر السؤال ونص الاختيار الصحيح بالإنجليزي وشرحه بالعربي. في وضع الحل، الإجابات بتظهر بعد تسليم الامتحان. استبعدت الفصل الرابع، وما ضفتش أسئلة امتحان لفصل مش ظاهر في الأوراق.</p>
           </header>
           {!quizItems && <>
             <div className="ar mt-6 rounded-lg border border-saffron/50 bg-saffron/10 p-4 text-sm leading-7 text-ink">

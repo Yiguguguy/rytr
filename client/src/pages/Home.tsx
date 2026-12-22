@@ -42,7 +42,7 @@ export default function Home() {
           <div className="lg:col-span-7">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft">Information Systems · Exam prep desk</p>
             <h1 className="ar-inline mt-5 text-[2.1rem] font-bold leading-[1.45] text-ink sm:text-5xl sm:leading-[1.4]">خد الفكرة <span className="hl">بالعربي</span>،<br className="hidden sm:block" /> وجاوب <span className="hl">بالإنجليزي</span>.</h1>
-            <p className="en mt-5 max-w-xl font-display text-lg italic leading-relaxed text-ink-soft" lang="en">Multiple-choice questions in English. Answers and explanations in Arabic.</p>
+            <p className="en mt-5 max-w-xl font-display text-lg italic leading-relaxed text-ink-soft" lang="en">Multiple-choice questions and correct choices in English. Explanations in Arabic.</p>
             <div className="ar-inline mt-8 flex flex-wrap gap-3" dir="rtl">
               <Link href="/bank" className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5">ادخل بنك الأسئلة <ArrowLeft className="h-4 w-4" /></Link>
               <Link href="/exam" className="inline-flex items-center gap-2 rounded-md border-2 border-ink bg-card px-5 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"><FileCheck2 className="h-4 w-4" /> أهم أسئلة الامتحانات</Link>
@@ -58,7 +58,7 @@ export default function Home() {
                 <div><dt className="ar-inline text-xs text-ink-soft">أسئلة MCQ</dt><dd className="font-display text-4xl font-semibold text-ink">{TOTALS.questions}</dd></div>
                 <div><dt className="ar-inline text-xs text-ink-soft">سؤال امتحان</dt><dd className="font-display text-4xl font-semibold text-ink">{TOTALS.exam}</dd></div>
               </dl>
-              <p className="ar mt-5 border-t border-rule pt-4 text-sm leading-7 text-ink-soft">كل الأسئلة والاختيارات بالإنجليزي، والإجابة والشرح بالعربي. الموقع بيغطي الفصول 1 و2 و3 و5 و6؛ الفصل الرابع محذوف.</p>
+              <p className="ar mt-5 border-t border-rule pt-4 text-sm leading-7 text-ink-soft">الأسئلة والاختيارات والإجابة الصحيحة بالإنجليزي، والشرح بالعربي. الموقع بيغطي الفصول 1 و2 و3 و5 و6؛ الفصل الرابع محذوف.</p>
             </div>
           </aside>
         </section>

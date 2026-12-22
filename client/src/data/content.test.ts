@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CHAPTERS } from "./chapters";
 import { ALL_MCQ, chapterStats, EXAM_CHAPTERS, MCQ_BY_CHAPTER } from "./content";
 import { matchQuiz, type MatchRow } from "./types";
+import { getCorrectOptionLabel } from "@/lib/mcqAnswer";
 
 describe("study content", () => {
   it("includes only the requested active chapters and gives each an MCQ bank", () => {
@@ -22,6 +23,14 @@ describe("study content", () => {
       expect(new Set(q.options).size).toBe(q.options.length);
       expect(q.explanation.trim().length).toBeGreaterThan(0);
       expect(/[\u0600-\u06FF]/.test(q.explanation)).toBe(true);
+    }
+  });
+
+  it("can display every bank and exam answer as its letter and full English option text", () => {
+    const allQuestions = [...ALL_MCQ, ...Object.values(EXAM_CHAPTERS).flat()];
+    for (const question of allQuestions) {
+      const expected = `${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
+      expect(getCorrectOptionLabel(question)).toBe(expected);
     }
   });
 

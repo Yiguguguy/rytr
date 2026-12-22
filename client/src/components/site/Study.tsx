@@ -1,5 +1,6 @@
 import { getChapter } from "@/data/chapters";
 import type { MCQItem, QAItem, QuestionKind } from "@/data/types";
+import { getCorrectOptionLabel, optionLetter } from "@/lib/mcqAnswer";
 import { shuffled } from "@/lib/shuffle";
 import { cn } from "@/lib/utils";
 import { Check, ChevronLeft, ChevronRight, Layers, RotateCcw, Search, Shuffle, X } from "lucide-react";
@@ -167,8 +168,6 @@ export function QuestionList({ items, emptyText }: { items: QAItem[]; emptyText?
   );
 }
 
-const LETTERS = ["A", "B", "C", "D"];
-
 export function QuizRunner({ items }: { items: MCQItem[] }) {
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
   const order = useMemo(() => shuffled(items, seed), [items, seed]);
@@ -228,11 +227,11 @@ export function QuizRunner({ items }: { items: MCQItem[] }) {
                 <div className="ar mt-3 space-y-1.5 text-[15px]">
                   <p className="text-brick">
                     <span className="font-bold">إجابتك: </span>
-                    {LETTERS[picks[q.id]]}. {q.options[picks[q.id]]}
+                    {optionLetter(picks[q.id])}. {q.options[picks[q.id]]}
                   </p>
                   <p className="text-teal">
                     <span className="font-bold">الصح: </span>
-                    {LETTERS[q.answer]}. {q.options[q.answer]}
+                    {getCorrectOptionLabel(q)}
                   </p>
                   <p className="text-ink-soft">
                     <span className="font-bold text-ink">الشرح: </span>
@@ -308,7 +307,7 @@ export function QuizRunner({ items }: { items: MCQItem[] }) {
                     (!answered || (!isCorrect && !isPicked)) && "bg-paper-deep text-ink",
                   )}
                 >
-                  {answered && isCorrect ? <Check className="h-3.5 w-3.5" /> : answered && isPicked ? <X className="h-3.5 w-3.5" /> : LETTERS[i]}
+                  {answered && isCorrect ? <Check className="h-3.5 w-3.5" /> : answered && isPicked ? <X className="h-3.5 w-3.5" /> : optionLetter(i)}
                 </span>
                 <span>{opt}</span>
               </button>
@@ -324,7 +323,7 @@ export function QuizRunner({ items }: { items: MCQItem[] }) {
             <div className="ar mt-2 text-[15px]">
               <span className="font-bold text-teal">الإجابة الصح:</span>
               <span className="en mt-1 block rounded-md bg-teal/5 px-3 py-2 font-medium" lang="en">
-                {LETTERS[q.answer]}. {q.options[q.answer]}
+                {getCorrectOptionLabel(q)}
               </span>
             </div>
             <p className="ar mt-1.5 text-[15px] text-ink-soft">
