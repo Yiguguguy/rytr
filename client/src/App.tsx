@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { lazy, Suspense } from "react";
-import { Route, Switch } from "wouter";
+import { Route, Router as WouterRouter, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -13,7 +13,23 @@ const FlashcardsPage = lazy(() => import("./pages/Flashcards"));
 const ExamQuestionsPage = lazy(() => import("./pages/ExamQuestions"));
 
 function Router() {
-  return <Suspense fallback={<div className="min-h-screen bg-paper" />}><Switch><Route path="/" component={Home} /><Route path="/chapter/:id" component={ChapterPage} /><Route path="/bank" component={BankPage} /><Route path="/flashcards" component={FlashcardsPage} /><Route path="/exam" component={ExamQuestionsPage} /><Route path="/404" component={NotFound} /><Route component={NotFound} /></Switch></Suspense>;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+  return (
+    <WouterRouter base={base}>
+      <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/chapter/:id" component={ChapterPage} />
+          <Route path="/bank" component={BankPage} />
+          <Route path="/flashcards" component={FlashcardsPage} />
+          <Route path="/exam" component={ExamQuestionsPage} />
+          <Route path="/404" component={NotFound} />
+          <Route component={NotFound} />
+        </Switch>
+      </Suspense>
+    </WouterRouter>
+  );
 }
 
 function App() {

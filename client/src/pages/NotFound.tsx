@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 
 // Hosting answers this path with HTTP 404 while still serving the app.
-const NOT_FOUND_PATH = "/404";
+const NOT_FOUND_PATH = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/404`;
 
 export default function NotFound() {
   useEffect(() => {
