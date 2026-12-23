@@ -1,7 +1,7 @@
 import { ChapterBadge, PageFooter, SiteHeader } from "@/components/site/Shell";
 import { CHAPTERS } from "@/data/chapters";
 import { chapterStats, TOTALS } from "@/data/content";
-import { ArrowLeft, ArrowRight, BookOpenText, FileCheck2, Layers, ListChecks } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Database, FileCheck2, Layers, ListChecks } from "lucide-react";
 import { Link } from "wouter";
 
 function ChapterRow({ num }: { num: number }) {
@@ -46,6 +46,7 @@ export default function Home() {
             <div className="ar-inline mt-8 flex flex-wrap gap-3" dir="rtl">
               <Link href="/bank" className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5">ادخل بنك الأسئلة <ArrowLeft className="h-4 w-4" /></Link>
               <Link href="/exam" className="inline-flex items-center gap-2 rounded-md border-2 border-ink bg-card px-5 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"><FileCheck2 className="h-4 w-4" /> أهم أسئلة الامتحانات</Link>
+              <Link href="/data-preprocessing" className="inline-flex items-center gap-2 rounded-md border border-rule bg-card px-4 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"><Database className="h-4 w-4 text-saffron" /> تدريب Data Preprocessing</Link>
               <Link href="/flashcards" className="inline-flex items-center gap-2 rounded-md border border-rule px-4 py-3 text-sm font-semibold text-ink"><ArrowRight className="h-4 w-4" /> راجع بالكروت</Link>
             </div>
           </div>

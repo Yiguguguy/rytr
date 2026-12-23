@@ -11,6 +11,7 @@ const ChapterPage = lazy(() => import("./pages/Chapter"));
 const BankPage = lazy(() => import("./pages/Bank"));
 const FlashcardsPage = lazy(() => import("./pages/Flashcards"));
 const ExamQuestionsPage = lazy(() => import("./pages/ExamQuestions"));
+const DataPreprocessingPage = lazy(() => import("./pages/DataPreprocessing"));
 
 function Router() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -24,6 +25,7 @@ function Router() {
           <Route path="/bank" component={BankPage} />
           <Route path="/flashcards" component={FlashcardsPage} />
           <Route path="/exam" component={ExamQuestionsPage} />
+          <Route path="/data-preprocessing" component={DataPreprocessingPage} />
           <Route path="/404" component={NotFound} />
           <Route component={NotFound} />
         </Switch>

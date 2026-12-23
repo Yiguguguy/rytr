@@ -17,3 +17,11 @@ Source: the user's request to turn the Information Systems study material into a
 5. **Important exam questions**: a separate, searchable/filterable section built from exam-file MCQs, with source labels when available; students can start a practice attempt from the currently visible questions, select answers, navigate questions, submit for grading, and only after submission review the score, correct option letters and English text, and Arabic explanations.
 6. **Filtering/navigation**: filter by active chapter (1, 2, 3, 5, 6) and search the MCQ bank; the deleted chapter must not be selectable or routable as study content.
 7. **Responsive bilingual layout**: English content LTR and Arabic content RTL on mobile, tablet, and desktop.
+
+
+## Supplemental PDF practice
+1. Provide a separate **Data Preprocessing** practice section based only on the five problems and solutions in `practice_pre.pdf`.
+2. Include 20 MCQs total (four per PDF problem), with English question stems and options, correct English choices, and Arabic explanations.
+3. Keep this collection outside active-chapter filters, chapter statistics, chapter question banks, and the important exam-question bank. It does not create a new or fictional chapter.
+4. The section supports searching, answer reveal, and an optional practice attempt over the currently visible questions.
+5. Link to the section from the home page and desktop site navigation without changing the active chapter catalog or restoring Chapter 4.

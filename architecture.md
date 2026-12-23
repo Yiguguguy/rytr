@@ -44,3 +44,10 @@ Chosen: **Study-desk notebook with highlighter marks** (option 1).
 - **Brand Voice**: Short, direct, slightly playful in Arabic. Examples: "خد الفكرة بالعربي، وجاوب بالإنجليزي." / "Try it the way the exam asks."
 - **Wordmark & Logo**: "IS" monogram in Fraunces on an ink-navy rounded tile with a saffron highlighter stroke underneath; wordmark "Study Hub" set in Fraunces italic beside it.
 - **Signature Brand Color**: Highlighter Saffron #F4B400.
+
+
+## Supplemental Data Preprocessing practice
+- `client/src/data/preprocessing.ts` contains 20 MCQs in five source-problem groups; this collection is kept separate from `content.ts`, chapter totals, and `exam.ts`.
+- `client/src/pages/DataPreprocessing.tsx` serves `/data-preprocessing`, with search, answer-reveal cards, and an optional quiz for visible questions.
+- The route is linked from Home and desktop navigation. Its items use `chapter: 0` as a non-chapter sentinel; chapter filters and active chapter catalog remain unchanged.
+- `client/src/data/preprocessing.test.ts` checks the five groups, 20-question count, unique IDs, option counts, valid answer indexes, and Arabic explanations.
