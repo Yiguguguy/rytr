@@ -19,9 +19,9 @@ export default function DataPreprocessingPage() {
     <SiteHeader />
     <main className="container max-w-5xl pt-8 sm:pt-12">
       <header className="margin-rule pl-5 sm:pl-7">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">Practice PDF · 5 problems · 20 MCQs</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">Practice PDF · Conceptual exam-style MCQs</p>
         <h1 className="font-display mt-2 text-3xl font-semibold text-ink sm:text-4xl">Data Preprocessing</h1>
-        <p className="ar mt-3 max-w-3xl text-[15px] leading-7 text-ink-soft">تدرّب على أسئلة مبنية على تمارين ونتائج ملف practice_pre.pdf. الأسئلة والاختيارات والإجابات بالإنجليزي، والشرح بالعربي. المجموعة دي مستقلة عن فلاتر الفصول وبنك أسئلة الامتحانات.</p>
+        <p className="ar mt-3 max-w-3xl text-[15px] leading-7 text-ink-soft">تدرّب على أسئلة مفاهيمية بأسلوب امتحاني، مبنية على خطوات وطرق ملف practice_pre.pdf مش على حساب النتائج أو حفظ أرقامها. الأسئلة والاختيارات والإجابة الصحيحة بالإنجليزي، والشرح بالعربي. المجموعة دي مستقلة عن فلاتر الفصول وبنك أسئلة الامتحانات.</p>
       </header>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-card/70 p-3 sm:p-4">
@@ -38,7 +38,7 @@ export default function DataPreprocessingPage() {
 
       <section className="mt-6" aria-label="أسئلة Data Preprocessing">
         {isQuiz ? <div className="space-y-4"><button type="button" onClick={() => setIsQuiz(false)} className="ar-inline inline-flex items-center gap-2 text-sm font-semibold text-ink-soft hover:text-ink"><ArrowRight className="h-4 w-4" /> رجوع لبنك الأسئلة</button><QuizRunner key={visibleQuestions.map(item => item.id).join("-")} items={visibleQuestions} /></div>
-          : visibleSections.length ? <div className="space-y-10">{visibleSections.map(section => <section key={section.id} aria-labelledby={`${section.id}-title`}><div className="mb-4 border-b border-rule pb-2"><h2 id={`${section.id}-title`} className="font-display text-xl font-semibold text-ink">{section.title}</h2><p className="ar mt-1 text-sm text-ink-soft">{section.titleAr}</p></div><MCQList items={section.questions} /></section>)}</div>
+          : visibleSections.length ? <div className="space-y-10">{visibleSections.map(section => <section key={section.id} aria-labelledby={`${section.id}-title`}><div className="mb-4 border-b border-rule pb-2"><h2 id={`${section.id}-title`} className="font-display text-xl font-semibold text-ink">{section.title}</h2><p className="ar mt-1 text-sm text-ink-soft">{section.titleAr}</p></div><MCQList items={section.questions} showIndex={false} /></section>)}</div>
           : <p className="ar rounded-lg border border-dashed border-rule bg-card/50 p-10 text-center text-ink-soft">مفيش أسئلة مطابقة للبحث ده.</p>}
       </section>
     </main>

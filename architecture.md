@@ -1,6 +1,7 @@
 # Architecture — Information Systems Study Hub
 
 ## Overview
+
 Static single-page app (Vite + React 19 + TypeScript + Tailwind 4 + wouter). No server or database. All study content lives in typed data modules under `client/src/data/` and is bundled at build time. The active chapter catalog is 1, 2, 3, 5, and 6; Chapter 4 and its question data are not loaded by the application.
 
 ```
@@ -45,9 +46,8 @@ Chosen: **Study-desk notebook with highlighter marks** (option 1).
 - **Wordmark & Logo**: "IS" monogram in Fraunces on an ink-navy rounded tile with a saffron highlighter stroke underneath; wordmark "Study Hub" set in Fraunces italic beside it.
 - **Signature Brand Color**: Highlighter Saffron #F4B400.
 
-
 ## Supplemental Data Preprocessing practice
-- `client/src/data/preprocessing.ts` contains 20 MCQs in five source-problem groups; this collection is kept separate from `content.ts`, chapter totals, and `exam.ts`.
+- `client/src/data/preprocessing.ts` contains 20 exam-style conceptual MCQs in five groups covering the workflows in `practice_pre.pdf`; questions do not ask for computed or memorized numeric outputs.
 - `client/src/pages/DataPreprocessing.tsx` serves `/data-preprocessing`, with search, answer-reveal cards, and an optional quiz for visible questions.
 - The route is linked from Home and desktop navigation. Its items use `chapter: 0` as a non-chapter sentinel; chapter filters and active chapter catalog remain unchanged.
-- `client/src/data/preprocessing.test.ts` checks the five groups, 20-question count, unique IDs, option counts, valid answer indexes, and Arabic explanations.
+- `client/src/data/preprocessing.test.ts` checks the five groups, 20-question count, unique IDs, English options, valid answer indexes, absence of numeric question/option values, and Arabic explanations.

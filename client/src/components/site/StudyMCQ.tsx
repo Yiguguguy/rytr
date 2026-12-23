@@ -48,13 +48,13 @@ function filterChip(active: boolean) {
   return cn("ar-inline rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all", active ? "border-ink bg-ink text-paper shadow-sm" : "border-rule bg-card text-ink-soft hover:border-ink/40 hover:text-ink");
 }
 
-export function MCQCard({ item, index }: { item: MCQItem; index: number }) {
+export function MCQCard({ item, index, showIndex = true }: { item: MCQItem; index: number; showIndex?: boolean }) {
   const [open, setOpen] = useState(false);
   const chapter = getChapter(item.chapter);
   return (
     <article className="notebook-card rounded-lg p-4 sm:p-5">
       <div className="flex items-start gap-3 sm:gap-4">
-        <span className="pt-1 font-mono text-xs font-semibold text-ink-soft">{String(index + 1).padStart(2, "0")}</span>
+        {showIndex && <span className="pt-1 font-mono text-xs font-semibold text-ink-soft">{String(index + 1).padStart(2, "0")}</span>}
         <div className="min-w-0 flex-1">
           <div className="mb-2.5 flex flex-wrap items-center gap-2">
             <ChapterChip num={item.chapter} />
@@ -84,9 +84,9 @@ export function MCQCard({ item, index }: { item: MCQItem; index: number }) {
   );
 }
 
-export function MCQList({ items, emptyText }: { items: MCQItem[]; emptyText?: string }) {
+export function MCQList({ items, emptyText, showIndex = true }: { items: MCQItem[]; emptyText?: string; showIndex?: boolean }) {
   if (items.length === 0) return <div className="ar rounded-lg border border-dashed border-rule bg-card/50 p-10 text-center text-ink-soft">{emptyText ?? "مفيش أسئلة مطابقة."}</div>;
-  return <div className="space-y-4">{items.map((item, index) => <MCQCard key={item.id} item={item} index={index} />)}</div>;
+  return <div className="space-y-4">{items.map((item, index) => <MCQCard key={item.id} item={item} index={index} showIndex={showIndex} />)}</div>;
 }
 
 export function MCQFlashcardDeck({ items }: { items: MCQItem[] }) {
