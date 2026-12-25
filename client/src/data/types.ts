@@ -20,6 +20,8 @@ export interface MCQItem {
   explanation: string;
   arAnswer?: string;
   examSources?: string[];
+  examFormat?: "true-false" | "complete";
+  originalStem?: string;
 }
 
 /** [question, answer, explanation] */

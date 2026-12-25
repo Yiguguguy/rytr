@@ -26,24 +26,37 @@ describe("study content", () => {
     }
   });
 
-  it("can display every bank and exam answer as its letter and full English option text", () => {
+  it("can display every bank and exam answer as its expected answer label", () => {
     const allQuestions = [...ALL_MCQ, ...Object.values(EXAM_CHAPTERS).flat()];
     for (const question of allQuestions) {
-      const expected = `${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
+      const expected = question.examFormat === "true-false"
+        ? question.options[question.answer]
+        : `${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
       expect(getCorrectOptionLabel(question)).toBe(expected);
     }
   });
 
-  it("keeps exam questions in the requested chapters, with sources and MCQ options", () => {
+  it("keeps exam questions in the requested chapters with cited sources and valid answer formats", () => {
     for (const [chapter, questions] of Object.entries(EXAM_CHAPTERS)) {
       expect(["1", "2", "3", "5", "6"]).toContain(chapter);
       for (const item of questions) {
         expect(item.chapter).toBe(Number(chapter));
-        expect(item.options.length).toBeGreaterThanOrEqual(3);
+        if (item.examFormat === "true-false") expect(item.options).toEqual(["True", "False"]);
+        else expect(item.options.length).toBeGreaterThanOrEqual(3);
         expect(item.examSources?.length).toBeGreaterThan(0);
       }
     }
     expect(EXAM_CHAPTERS[4]).toBeUndefined();
+  });
+
+  it("includes the complete NotebookLM True/False and Complete inventory without Chapter 4", () => {
+    const extracted = Object.values(EXAM_CHAPTERS).flat().filter(item => item.examFormat);
+    const trueFalse = extracted.filter(item => item.examFormat === "true-false");
+    const complete = extracted.filter(item => item.examFormat === "complete");
+    expect(trueFalse).toHaveLength(18);
+    expect(complete).toHaveLength(18);
+    expect(complete.every(item => item.options.length === 4 && item.originalStem?.trim())).toBe(true);
+    expect(extracted.every(item => [1, 2, 3, 5, 6].includes(item.chapter) && item.examSources?.length)).toBe(true);
   });
 
   it("includes the verified Form 2 image MCQs and merges citations into matching existing questions", () => {

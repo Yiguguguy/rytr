@@ -51,8 +51,11 @@ export function ExamQuiz({ items, onExit }: { items: MCQItem[]; onExit: () => vo
 
       <article className="notebook-card rounded-lg p-4 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
+          {current.examFormat && <span className="ar-inline rounded-full border border-rule bg-card px-2 py-0.5 text-[10px] text-ink-soft">إحالات المصادر: <span className="font-mono">{current.examSources?.length ?? 0}</span></span>}
           {current.examSources?.map(source => <span key={source} className="rounded-full border border-saffron/50 bg-saffron/10 px-2 py-0.5 font-mono text-[10px] text-ink-soft">{source}</span>)}
         </div>
+        {current.originalStem && <div className="mb-3 rounded-md border border-rule bg-paper/60 p-3"><p className="ar-inline text-[11px] font-semibold text-ink-soft">Original COMPLETE stem</p><p className="en mt-1 text-sm leading-relaxed text-ink" lang="en">{current.originalStem}</p></div>}
+        {current.originalStem && <p className="ar-inline mb-1 text-[11px] font-semibold text-ink-soft">Converted MCQ</p>}
         <h2 className="en text-base font-semibold leading-relaxed text-ink sm:text-lg" lang="en">{current.question}</h2>
         <fieldset className="mt-4 grid gap-2" disabled={submitted}>
           <legend className="sr-only">Choose one answer</legend>
@@ -78,7 +81,7 @@ export function ExamQuiz({ items, onExit }: { items: MCQItem[]; onExit: () => vo
                 lang="en"
               >
                 <span className="flex min-w-6 items-center gap-1 font-mono font-semibold text-ink-soft">
-                  {submitted && isCorrect ? <CheckCircle2 className="h-4 w-4 text-teal" /> : submitted && isSelected ? <XCircle className="h-4 w-4 text-red-600" /> : <span>{optionLetter(optionIndex)}.</span>}
+                  {submitted && isCorrect ? <CheckCircle2 className="h-4 w-4 text-teal" /> : submitted && isSelected ? <XCircle className="h-4 w-4 text-red-600" /> : current.examFormat === "true-false" ? null : <span>{optionLetter(optionIndex)}.</span>}
                 </span>
                 <span>{option}</span>
               </button>

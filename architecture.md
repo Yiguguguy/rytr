@@ -11,6 +11,7 @@ client/src/
   data/ch1.ts … ch3.ts, ch5.ts, ch6.ts   chapter source material and MCQs
   data/shortMcq.ts      MCQs converted from review questions
   data/exam.ts          exam-file MCQs with source labels
+  data/examNotebook.ts  NotebookLM True/False and Complete-to-MCQ inventory with cited source labels
   lib/bidi.ts           language/direction helpers (English LTR, Arabic RTL)
   components/site/      header, chapter rail, filters, MCQ card, chapter quiz, exam runner, flashcards
   lib/examQuiz.ts       in-session scoring for exam attempts
@@ -22,7 +23,9 @@ Routing (wouter):
 - `/chapter/:id` chapter workspace with MCQ bank, MCQ quiz, and MCQ flashcards
 - `/bank` full MCQ bank with active-chapter filters and search
 - `/flashcards` all-chapter MCQ flashcards with chapter filter
-- `/exam` important MCQs verified from the NotebookLM exam files, source-tagged where available; filtered items can be taken as a paginated practice attempt with post-submit scoring and Arabic answer explanations
+- `/exam` NotebookLM extraction grouped by True/False and Complete-to-MCQ, alongside the existing MCQ archive; source-tagged where available, with the original Complete stem retained and filters/practice attempts available
+
+The exam archive models the extracted True/False items with two options and direct True/False answer labels. Complete items carry both `examFormat: "complete"` and `originalStem`; exact question matches merge their source references, while differently worded questions remain separate. Source references may point to combined exam collections, worksheets, or question banks and must not be presented as a count of distinct exam papers unless the source establishes that.
 
 ## Design
 

@@ -58,13 +58,18 @@ export function MCQCard({ item, index, showIndex = true }: { item: MCQItem; inde
         <div className="min-w-0 flex-1">
           <div className="mb-2.5 flex flex-wrap items-center gap-2">
             <ChapterChip num={item.chapter} />
+            {item.examFormat === "true-false" && <span className="rounded-full border border-teal/40 bg-teal/5 px-2 py-0.5 text-[10px] font-semibold text-teal">True / False</span>}
+            {item.examFormat === "complete" && <span className="rounded-full border border-saffron/50 bg-saffron/10 px-2 py-0.5 text-[10px] font-semibold text-ink">Complete → MCQ</span>}
+            {item.examFormat && <span className="ar-inline rounded-full border border-rule bg-card px-2 py-0.5 text-[10px] text-ink-soft">إحالات المصادر: <span className="font-mono">{item.examSources?.length ?? 0}</span></span>}
             {item.examSources?.map(source => <span key={source} className="rounded-full border border-saffron/50 bg-saffron/10 px-2 py-0.5 font-mono text-[10px] text-ink-soft">{source}</span>)}
           </div>
+          {item.originalStem && <div className="mb-3 rounded-md border border-rule bg-paper/60 p-3"><p className="ar-inline text-[11px] font-semibold text-ink-soft">Original COMPLETE stem</p><p className="en mt-1 text-sm leading-relaxed text-ink" lang="en">{item.originalStem}</p></div>}
+          {item.originalStem && <p className="ar-inline mb-1 text-[11px] font-semibold text-ink-soft">Converted MCQ</p>}
           <p className="en text-[15px] font-semibold leading-relaxed text-ink sm:text-base" lang="en">{item.question}</p>
           <ol className="mt-3 grid gap-2" aria-label="Answer options">
             {item.options.map((option, optionIndex) => (
               <li key={`${item.id}-${optionIndex}`} className="en flex gap-2 rounded-md border border-rule bg-card/60 px-3 py-2 text-sm leading-relaxed" lang="en">
-                <span className="font-mono font-semibold text-ink-soft">{optionLetter(optionIndex)}.</span><span>{option}</span>
+                {item.examFormat !== "true-false" && <span className="font-mono font-semibold text-ink-soft">{optionLetter(optionIndex)}.</span>}<span>{option}</span>
               </li>
             ))}
           </ol>
@@ -110,7 +115,7 @@ export function MCQFlashcardDeck({ items }: { items: MCQItem[] }) {
           <div className="flex min-h-[300px] flex-col">
             <div className="flex items-center justify-between"><ChapterChip num={item.chapter} /><span className="font-mono text-[11px] text-ink-soft">Question</span></div>
             <p className="en mt-6 text-lg font-semibold leading-relaxed sm:text-xl" lang="en">{item.question}</p>
-            <ol className="mt-4 grid gap-2">{item.options.map((option, index) => <li key={index} className="en flex gap-2 rounded border border-rule px-3 py-2 text-sm" lang="en"><span className="font-mono text-ink-soft">{optionLetter(index)}.</span>{option}</li>)}</ol>
+            <ol className="mt-4 grid gap-2">{item.options.map((option, index) => <li key={index} className="en flex gap-2 rounded border border-rule px-3 py-2 text-sm" lang="en">{item.examFormat !== "true-false" && <span className="font-mono text-ink-soft">{optionLetter(index)}.</span>}{option}</li>)}</ol>
             <p className="ar-inline mt-auto flex items-center gap-1.5 pt-6 text-xs text-ink-soft"><Layers className="h-3.5 w-3.5" /> اضغط عشان تشوف الإجابة الصحيحة والشرح</p>
           </div>
         ) : (

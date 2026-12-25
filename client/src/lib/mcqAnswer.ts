@@ -8,5 +8,6 @@ export function optionLetter(index: number): string {
 /** Format the correct MCQ choice as, for example, "A. Administration". */
 export function getCorrectOptionLabel(item: MCQItem): string {
   const option = item.options[item.answer] ?? "";
+  if (item.examFormat === "true-false") return option;
   return `${optionLetter(item.answer)}. ${option}`.trimEnd();
 }

@@ -1,4 +1,6 @@
 import { mcqList, type MCQRow } from "./types";
+import type { MCQItem } from "./types";
+import { NOTEBOOK_EXAM_BY_CHAPTER } from "./examNotebook";
 
 /** Questions taken from real exam papers in the NotebookLM notebook (Quiz 1, Quiz 2, midterms, finals). */
 const ROWS: Record<number, [MCQRow, string[]][]> = {
@@ -178,7 +180,7 @@ for (const [chapterText, rows] of Object.entries(PHOTO_ROWS)) {
   for (const row of rows) EXAM_ROWS_BY_CHAPTER[chapter].push(row);
 }
 
-export const EXAM_BY_CHAPTER: Record<number, ReturnType<typeof mcqList>> = Object.fromEntries(
+const LEGACY_EXAM_BY_CHAPTER: Record<number, ReturnType<typeof mcqList>> = Object.fromEntries(
   Object.entries(EXAM_ROWS_BY_CHAPTER).map(([chapterText, rows]) => {
     const chapter = Number(chapterText);
     const questions = mcqList(chapter, rows.map(([row]) => row), "exam");
@@ -188,3 +190,38 @@ export const EXAM_BY_CHAPTER: Record<number, ReturnType<typeof mcqList>> = Objec
     }))];
   }),
 ) as Record<number, ReturnType<typeof mcqList>>;
+
+function normalizeExactText(value: string): string {
+  return value.toLowerCase().replace(/_/g, " ").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+
+function isExactQuestionMatch(left: MCQItem, right: MCQItem): boolean {
+  return left.chapter === right.chapter
+    && normalizeExactText(left.question) === normalizeExactText(right.question)
+    && left.answer === right.answer
+    && left.options.length === right.options.length
+    && left.options.every((option, index) => normalizeExactText(option) === normalizeExactText(right.options[index]));
+}
+
+function mergeExactNotebookRepeats(chapter: number): MCQItem[] {
+  const merged = [...(LEGACY_EXAM_BY_CHAPTER[chapter] ?? [])];
+  for (const extracted of NOTEBOOK_EXAM_BY_CHAPTER[chapter] ?? []) {
+    const exactMatch = merged.findIndex(existing => isExactQuestionMatch(existing, extracted));
+    if (exactMatch < 0) {
+      merged.push(extracted);
+      continue;
+    }
+    const existing = merged[exactMatch];
+    merged[exactMatch] = {
+      ...existing,
+      examSources: [...new Set([...(existing.examSources ?? []), ...(extracted.examSources ?? [])])],
+      examFormat: extracted.examFormat,
+      originalStem: extracted.originalStem,
+    };
+  }
+  return merged;
+}
+
+export const EXAM_BY_CHAPTER: Record<number, MCQItem[]> = Object.fromEntries(
+  [1, 2, 3, 5, 6].map(chapter => [chapter, mergeExactNotebookRepeats(chapter)]),
+);
