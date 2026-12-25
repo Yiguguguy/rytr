@@ -49,11 +49,11 @@ describe("study content", () => {
     expect(EXAM_CHAPTERS[4]).toBeUndefined();
   });
 
-  it("includes the complete NotebookLM True/False and Complete inventory without Chapter 4", () => {
+  it("preserves the earlier True/False and Complete inventory while appending the current source batch", () => {
     const extracted = Object.values(EXAM_CHAPTERS).flat().filter(item => item.examFormat);
     const trueFalse = extracted.filter(item => item.examFormat === "true-false");
     const complete = extracted.filter(item => item.examFormat === "complete");
-    expect(trueFalse).toHaveLength(18);
+    expect(trueFalse).toHaveLength(33);
     expect(complete).toHaveLength(18);
     expect(complete.every(item => item.options.length === 4 && item.originalStem?.trim())).toBe(true);
     expect(extracted.every(item => [1, 2, 3, 5, 6].includes(item.chapter) && item.examSources?.length)).toBe(true);
